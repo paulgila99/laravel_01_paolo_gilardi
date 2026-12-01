@@ -1,0 +1,30 @@
+/* header  */
+.header {
+    background-image: url('/media/cinema.jpeg');
+    background-size: cover;
+    background-position: center;
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-repeat: no-repeat;
+}
+.text-color {
+    text-shadow: 4px 4px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* contatti */
+.box {
+    border: dotted 2px white;
+    min-height: 250px;
+    max-width: 250px;
+    transition: all 0.5s;
+    cursor: pointer;
+}
+.box:hover {
+    border: solid 2px white;
+    transform: translatey(-10px);
+}
+.icon {
+    font-size: 3rem;
+}
