@@ -16,3 +16,6 @@ Route::get('/contatti', [PublicController::class, 'contacts'])->name('contacts')
 Route::get('/movies', [MovieController::class, 'movieList'])->name('movies');
 
 Route::get('/movies/detail/{id}', [MovieController::class, 'movieDetail'])->name('movies-detail');
+
+// invio mail
+Route::post('/contact-us', [PublicController::class, 'contactUs'])->name('contactUs');

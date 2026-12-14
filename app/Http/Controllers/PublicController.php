@@ -1,8 +1,9 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ContactMail;
 
 
 class PublicController extends Controller
@@ -23,7 +24,7 @@ class PublicController extends Controller
         return view('about-us', ['users' => $this->users]);
     }
 
-    public  function aboutUsDetail($name)
+    public  function aboutUsDetail(string $name)
     {
 
         foreach ($this->users as $user) {
@@ -36,4 +37,19 @@ class PublicController extends Controller
     {
         return view('contacts');
     }
+    
+    public function contactUs(Request $request)
+    {
+        $user = $request->input('user');
+        $email = $request->input('email');
+        $message = $request->input('message');
+        $userData = compact('user', 'email', 'message');
+
+        try {
+            Mail::to($email)->send(new ContactMail($userData));
+        } catch (\Exception $e) {
+            return redirect()->route('homepage')->with('emailError', 'Si è verificato un errore durante l\'invio dell\'email. Riprova più tardi.');
+        }
+        return redirect(route('homepage'))->with('emailSent', 'Grazie per averci contattato! Ti risponderemo al più presto.');
+}
 }
